@@ -8,8 +8,8 @@ const offer = v2.offer && v2.offer.enabled && v2.offer.link && v2.offer.label ? 
 // "Ver todas": a gaveta lista as categorias na ordem da API; a de ofertas vai para o topo
 const offerSlug = offer ? String(offer.link).replace(/^\/+/, '').split(/[?#]/)[0] : ''
 const allDepartments = offerSlug
-  ? [..._.categories.filter(({ slug }) => slug === offerSlug), ..._.categories.filter(({ slug }) => slug !== offerSlug)]
-  : _.categories
+  ? [...menuCategories.filter(({ slug }) => slug === offerSlug), ...menuCategories.filter(({ slug }) => slug !== offerSlug)]
+  : menuCategories
 const mobileNav = (v2.mobile_nav || []).map(pathAndName => {
   const [path, name] = pathAndName.split('?')
   return { path, name }
@@ -212,7 +212,7 @@ const benefitIcons = {
                         <a id="sd-all-<%= _id %>" href="/<%= slug %>">
                           <%= name %>
                         </a>
-                        <% const subcategories = _.categories.filter(({ parent }) => parent && parent.slug === slug) %>
+                        <% const subcategories = menuCategories.filter(({ parent }) => parent && parent.slug === slug) %>
                         <% if (subcategories.length) { %>
                           <div id="header__submenu-<%= slug %>">
                             <ul class="header__links">
@@ -262,7 +262,7 @@ const benefitIcons = {
                 <%= name %>
               </a>
               <% if (slug && hasMegamenu) { %>
-                <% const subcategories = _.categories.filter(({ parent }) => parent && parent.slug === slug) %>
+                <% const subcategories = menuCategories.filter(({ parent }) => parent && parent.slug === slug) %>
                 <% if (subcategories.length) { %>
                   <%
                     if (isAlphabeticalOrderSubmenu) {
@@ -275,7 +275,7 @@ const benefitIcons = {
                     <% subcategories.forEach(subcategory => { %>
                       <div>
                         <a id="sd-<%= subcategory._id %>" href="/<%= subcategory.slug %>"><%= subcategory.name %></a>
-                        <% const thirdCategories = _.categories.filter(({ parent }) => parent && parent.slug === subcategory.slug) %>
+                        <% const thirdCategories = menuCategories.filter(({ parent }) => parent && parent.slug === subcategory.slug) %>
                         <%
                           if (isAlphabeticalOrderSubmenu) {
                             thirdCategories.sort((a, b) => {

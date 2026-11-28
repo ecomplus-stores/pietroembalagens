@@ -12,9 +12,10 @@ const networksWithColors = [
 ]
 
 // start grouping categories by parent slug
+const menuCategories = _.categories.filter(({ slug }) => slug !== '3-brigadeiros-ou-doces-c700')
 const allCategories = menu.alphabetical_order
-  ? _.lodash.sortBy(_.categories, ['name'])
-  : _.categories
+  ? _.lodash.sortBy(menuCategories, ['name'])
+  : menuCategories
 const categoryParents = _.lodash.groupBy(allCategories, ({ parent }) => {
   return !parent || !parent.slug ? '_' : parent.slug
 })
@@ -65,7 +66,7 @@ if (mainCategories) {
         >
 
           <% if (slug !== '_') { %>
-            <% category = _.categories.find(category => category.slug === slug) %>
+            <% category = menuCategories.find(category => category.slug === slug) %>
             <% parent = category && category.parent %>
             <button
               class="menu__btn btn"

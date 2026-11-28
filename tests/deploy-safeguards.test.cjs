@@ -161,11 +161,11 @@ test('PURGE rejects malformed hostnames and slugs rather than requesting another
   assert.throws(() => build(f.cwd, '[".ecomplus.cd.json"]'), /slug/)
 })
 
-test('sitemap drops technical pages and keeps store pages', t => {
+test('sitemap drops technical and redirected pages, keeping canonical store pages', t => {
   const f = fixture(t)
   const url = p => `\n    <url>\n      <loc>https://www.pietroembalagens.com.br${p}</loc>\n      <priority>0.8</priority>\n    </url>\n  `
-  const keep = ['/', '/tortas', '/pages/contato', '/blog', '/search-box-test']
-  const drop = ['/404', '/search', '/admin/index', '/app/index', '/maintenance/index']
+  const keep = ['/', '/tortas', '/pages/contato', '/blog', '/search-box-test', '/3-brigadeiros-ou-doces']
+  const drop = ['/404', '/search', '/admin/index', '/app/index', '/maintenance/index', '/3-brigadeiros-ou-doces-c700']
   f.write('dist/sitemap.xml', `<?xml version="1.0"?>\n<urlset>${keep.concat(drop).map(url).join('')}\n</urlset>\n`)
   assert.equal(cleanSitemap(f.cwd), drop.length)
   const xml = fs.readFileSync(path.join(f.cwd, 'dist/sitemap.xml'), 'utf8')

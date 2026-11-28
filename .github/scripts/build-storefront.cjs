@@ -7,8 +7,8 @@ function run (command, args, cwd) {
   if (result.status !== 0) throw new Error(`${command} failed with exit status ${result.status}`)
 }
 
-// paginas tecnicas que o sitemap padrao do framework inclui e o Google nao deve indexar
-const SITEMAP_EXCLUDED = ['/404', '/search', '/admin/index', '/app/index', '/maintenance/index']
+// Páginas técnicas e caminhos redirecionados que o sitemap padrão ainda inclui.
+const SITEMAP_EXCLUDED = ['/404', '/search', '/admin/index', '/app/index', '/maintenance/index', '/3-brigadeiros-ou-doces-c700']
 
 function cleanSitemap (cwd) {
   const filename = `${cwd}/dist/sitemap.xml`
