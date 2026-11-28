@@ -23,6 +23,9 @@ let marketingStripeStyle = ''
   }
 })
 
+const retiredCategorySlug = '3-brigadeiros-ou-doces-c700'
+const menuCategories = _.categories.filter(({ slug }) => slug !== retiredCategorySlug)
+
 // list featured categories
 let categories = []
 let isCategoriesNavFull
@@ -32,11 +35,11 @@ if (header.categories_list) {
     categories = header.categories_list.featured.map(pathAndName => {
       const [path, name] = pathAndName.split('?')
       return { slug: path.slice(1), name }
-    })
+    }).filter(({ slug }) => slug !== retiredCategorySlug)
   }
   if (header.categories_list.random) {
     // add up to `random` main categories
-    const mainCategories = _.categories.filter(({ parent }) => !parent || !parent.slug)
+    const mainCategories = menuCategories.filter(({ parent }) => !parent || !parent.slug)
     for (let i = 0; i < header.categories_list.random && i < mainCategories.length; i++) {
       if (!categories.find(({ slug }) => mainCategories[i].slug === slug)) {
         categories.push(mainCategories[i])
@@ -53,7 +56,7 @@ const hasAllDepartments = header.menu_all_departments
 %>
 
 <%_ if (header.pe_header_v2 && header.pe_header_v2.enabled) { _%>
-<%- await include('@/layout/inc/header-v2', { _, header, categories, isCategoriesNavFull, hasMegamenu, isAlphabeticalOrderSubmenu, fullWidthSubmenu, hasAllDepartments }) %>
+<%- await include('@/layout/inc/header-v2', { _, header, categories, menuCategories, isCategoriesNavFull, hasMegamenu, isAlphabeticalOrderSubmenu, fullWidthSubmenu, hasAllDepartments }) %>
 <%_ } else { _%>
 <div id="overlay" class="fade"></div>
 
@@ -287,7 +290,7 @@ const hasAllDepartments = header.menu_all_departments
                 </a>
                 <nav class="header__submenu header__submenu--full" id="s-all">
                   <div class="row">
-                    <% _.categories.forEach(({ name, slug, parent, _id }) => { %>
+                    <% menuCategories.forEach(({ name, slug, parent, _id }) => { %>
                       <% if (!parent) { 
                         %>
                         <div class="col-12 col-lg-<%- isCategoriesNavFull ? '2' : '4' %>">
@@ -297,7 +300,7 @@ const hasAllDepartments = header.menu_all_departments
                           >
                             <%= name %>
                           </a>
-                        <% const subcategories = _.categories.filter(({ parent }) => parent && parent.slug === slug) %>
+                        <% const subcategories = menuCategories.filter(({ parent }) => parent && parent.slug === slug) %>
                         <% if (subcategories.length) { %>
                           <div id="header__submenu-<%= slug %>">
                             <ul class="header__links">
@@ -333,7 +336,7 @@ const hasAllDepartments = header.menu_all_departments
                 </a>
                 <%- $categoryLink %>
                 <%  if (slug && hasMegamenu) { %>
-                  <% const subcategories = _.categories.filter(({ parent }) => parent && parent.slug === slug) %>
+                  <% const subcategories = menuCategories.filter(({ parent }) => parent && parent.slug === slug) %>
                   <% if (subcategories.length) { %>
                     <%
                       if (isAlphabeticalOrderSubmenu) {
@@ -346,7 +349,7 @@ const hasAllDepartments = header.menu_all_departments
                       <% subcategories.forEach(subcategory => { %>
                         <div>               
                           <a id="sd-<%= subcategory._id %>" href="/<%= subcategory.slug %>"><%= subcategory.name %></a>
-                          <% const thirdCategories = _.categories.filter(({ parent }) => parent && parent.slug === subcategory.slug) %>
+                          <% const thirdCategories = menuCategories.filter(({ parent }) => parent && parent.slug === subcategory.slug) %>
                           <%
                             if (isAlphabeticalOrderSubmenu) {
                               thirdCategories.sort((a, b)=> {
