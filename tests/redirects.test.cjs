@@ -30,7 +30,7 @@ test('firebase.json declares valid 301 redirects without duplicate sources or lo
   const redirects = hosting.redirects || []
   const sources = redirects.map(entry => entry.source)
   assert.equal(new Set(sources).size, sources.length, 'Redirect sources must be unique')
-  assert.equal(redirects.length, 28)
+  assert.equal(redirects.length, 84)
 
   for (const entry of redirects) {
     assert.equal(entry.type, 301, 'Redirect type must be 301 for ' + entry.source)
@@ -45,7 +45,10 @@ test('firebase.json declares valid 301 redirects without duplicate sources or lo
     ['/embalagem-para-4-doces-natal---modelo-papainoel--pacote-10-und-c755-c565-c857', '/embalagem-para-4-doces-natal-modelo-papai-noel-pacote-10-und'],
     ['/caixa-branca-para-12-doces-15x125x3', '/12-brigadeiros-ou-doces'],
     ['/natal-2023', '/caixas-tema-natal'],
-    ['/pascoa-2024', '/pascoa']
+    ['/pascoa-2024', '/pascoa'],
+    ['/caixa-de-acetato-transparente-20x14x4', '/caixa-de-acetato'],
+    ['/caixa-para-1-mini-panetone-e-6-brigadeiros-pinheiro-23x12x12-kraft-05-unidades', '/caixa-para-1-mini-panetone-e-6-brigadeiros-pinheiro-23x12x12-kraft-05-unidades-c197'],
+    ['/Embalagens-para-brigadeiro-doces-docinhos-trufas-bombom', '/caixas-embalagens-para-doces-e-brigadeiro']
   ]
   for (const [source, destination] of expected) {
     const rule = redirects.find(entry => entry.source === source)
@@ -68,7 +71,21 @@ test('Firebase Superstatic applies 301 redirects with trailing slash and query s
     ['/10---embalagens-plsticas-para-6-doces-com-bero-fixo---pacote-c/10-unidades', '/embalagem-para-6-brigadeiros-doces-docinhos'],
     ['/embalagem-para-4-doces-natal---modelo-papainoel--pacote-10-und-c755-c565-c857', '/embalagem-para-4-doces-natal-modelo-papai-noel-pacote-10-und'],
     ['/natal-2023', '/caixas-tema-natal'],
-    ['/pascoa-2025---linha-mimo?utm_campaign=pascoa', '/pascoa?utm_campaign=pascoa']
+    ['/pascoa-2025---linha-mimo?utm_campaign=pascoa', '/pascoa?utm_campaign=pascoa'],
+    // T129 Pixel: sources com '/' interno, '-' final, '_' e maiúscula (o Firebase casa letra por letra)
+    ['/saco-transparente-adesivado-para-biscoitos-10x153-aba-pt-c/100-un?utm=teste', '/saquinho-transparente-pietro-embalagens?utm=teste'],
+    ['/10-caixas-branca-montada-para-9-doces-11x11x4-pct-c/10-unid', '/9-brigadeiros-ou-doces'],
+    ['/10---placas-bero-de-acetato-para-doces---06-cavidades-de-35cm-x-35cm---pacote-c/-10-unidades', '/caixa-de-acetato'],
+    ['/caixa-de-acetato-transparente-p/4-doces-17x4x35', '/caixa-de-acetato'],
+    ['/caixas-embalagens-para-doces-e-brigadeiro/12-brigadeiros-ou-doces', '/12-brigadeiros-ou-doces'],
+    ['/10-caixas-natal-para-6-brigadeiros-modelo-flor-natal-pct-c-10-unid-', '/embalagem-para-6-brigadeiros-doces-docinhos'],
+    ['/05-caixas-para-panetone-de-500g-verde-natalina-17-5x17-5x20-', '/caixas-para-mini-panetone'],
+    ['/embalagem-para-100-brigadeiros-para-delivery-branca-pacote-com-05-und_35x35', '/100-brigadeiros-ou-doces'],
+    ['/caixa-branca-para-15-doces-17x12-5x3', '/15-brigadeiros-ou-doces'],
+    ['/caixa-kraft-para-15-doces-17x12-5x3-promocoes-de-caixas', '/15-brigadeiros-ou-doces'],
+    ['/embalagem-para-mini-bolo-24x24x12-kraft-pacote-05-unid', '/embalagem-para-mini-bolo-24x24x12-branco-pacote-05-unid'],
+    ['/kit-mais-vendidos-linha-padrao-pietro-embalagens', '/super-kits-caixas-para-doces'],
+    ['/Embalagens-para-brigadeiro-doces-docinhos-trufas-bombom?gclid=abc', '/caixas-embalagens-para-doces-e-brigadeiro?gclid=abc']
   ]
 
   for (const [requestPath, expectedLocation] of cases) {
