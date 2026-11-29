@@ -10,6 +10,136 @@
         "source": "/caixa-branca-para-10-brigadeiros-18x9x3",
         "destination": "/caixas-embalagens-para-doces-e-brigadeiro",
         "type": 301
+      },
+      {
+        "source": "/caixa-branca-para-12-doces-15x125x3",
+        "destination": "/12-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-para-100-brigadeiros-para-delivery-branca-pacote-05-und",
+        "destination": "/100-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/10-caixas-para-4-brigadeiros---amo-doce-85x85x35",
+        "destination": "/4-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/caixa-kraft-para-12-doces-15-5x12x3",
+        "destination": "/12-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-kraft-para-presente-ou-cesta-05-24-24x-12-und",
+        "destination": "/caixas-para-presente-cosmeticos",
+        "type": 301
+      },
+      {
+        "source": "/caixa-de-acetato-transparente-24-5x5-5x4-5",
+        "destination": "/caixa-de-acetato",
+        "type": 301
+      },
+      {
+        "source": "/gel-de-brilho-incolor-70g-mago-1-unidade",
+        "destination": "/confeitaria",
+        "type": 301
+      },
+      {
+        "source": "/caixa-para-4-cupcakes-branca-caixa-alta",
+        "destination": "/cupcake-mini-bolo",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-para-mini-bolo-114x114x10-kraft-pacote-10-unid",
+        "destination": "/cupcake-mini-bolo",
+        "type": 301
+      },
+      {
+        "source": "/caixa-kraft-para-10-doces-18x9x3",
+        "destination": "/10-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/caixa-de-acetato-transparente-8x65x2",
+        "destination": "/caixa-de-acetato",
+        "type": 301
+      },
+      {
+        "source": "/10-embalagens-plasticas-para-4-doces-com-berco-fixo-pacote-c-10-unidades",
+        "destination": "/4-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/10---embalagens-plsticas-para-6-doces-com-bero-fixo---pacote-c/10-unidades",
+        "destination": "/embalagem-para-6-brigadeiros-doces-docinhos",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-kraft-para-presente-lata-3-doces-petiscos-10-und",
+        "destination": "/caixas-para-presente-cosmeticos",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-para-biscoito-10x10x2-tampa-visor-natalino",
+        "destination": "/embalagem-para-biscoitos-natal",
+        "type": 301
+      },
+      {
+        "source": "/embalagens-kraft-para-4-doces-8-5-x-8-5-x-3-5",
+        "destination": "/4-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/10-caixas-pretas-para-4-doces-8x8x4-pct-c-10-unid",
+        "destination": "/4-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-kraft-para-lata-petisco-presente-com-alca-05-und",
+        "destination": "/caixas-para-presente-cosmeticos",
+        "type": 301
+      },
+      {
+        "source": "/caixa-de-acetato-transparente-7x7x4-2",
+        "destination": "/caixa-de-acetato",
+        "type": 301
+      },
+      {
+        "source": "/natal-2023",
+        "destination": "/caixas-tema-natal",
+        "type": 301
+      },
+      {
+        "source": "/pascoa-2024",
+        "destination": "/pascoa",
+        "type": 301
+      },
+      {
+        "source": "/pascoa-2025---linha-mimo",
+        "destination": "/pascoa",
+        "type": 301
+      },
+      {
+        "source": "/pascoa-2025---linha-azul",
+        "destination": "/pascoa",
+        "type": 301
+      },
+      {
+        "source": "/pascoa-2025---linha-encanto",
+        "destination": "/pascoa",
+        "type": 301
+      },
+      {
+        "source": "/pascoa-2025---linha-versatil",
+        "destination": "/pascoa",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-para-4-doces-natal---modelo-papainoel--pacote-10-und-c755-c565-c857",
+        "destination": "/embalagem-para-4-doces-natal-modelo-papai-noel-pacote-10-und",
+        "type": 301
       }
     ],
     "public": "dist",
