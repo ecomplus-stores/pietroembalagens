@@ -14,6 +14,10 @@ class CheckoutHtmlRevisionPlugin {
       const hash = createHash('sha256')
       hash.update(JSON.parse(fs.readFileSync(path.join(__dirname, 'content/code.json'), 'utf8')).html_head)
       hash.update(head)
+      // loader adiado de GTM (ficha 15, item 5) tambem esta no HTML do checkout
+      ;['widgets-append', 'deferred-tag-scheduler', 'deferred-tag-gtm'].forEach(name => {
+        hash.update(fs.readFileSync(path.join(__dirname, 'template/pages/@/helpers', name + '.ejs'), 'utf8'))
+      })
       const helpers = head.match(/pe-checkout-enhancements\.[a-f0-9]+\.js/g) || []
       helpers.forEach(filename => hash.update(fs.readFileSync(path.join(__dirname, 'template/public/assets', filename))))
       compilation.assets['sw.js'] = new ConcatSource(

@@ -1,0 +1,43 @@
+<%#
+  Agenda o carregamento do GTM, ver ficha 15, item 5.
+  Fora do checkout (/app): so depois do evento load, quando o navegador estiver ocioso (ate 3 s)
+  ou na 1a interacao, o que vier antes. No checkout: na hora, como era antes.
+  Emitido uma vez por pagina por widgets-append.ejs.
+%>
+<script>
+(function (w, d) {
+  if (w.peDeferTag) return;
+  var queue = [];
+  var fired = false;
+  var events = ['pointerdown', 'keydown', 'touchstart', 'scroll', 'wheel'];
+  function run () {
+    if (fired) return;
+    fired = true;
+    for (var i = 0; i < events.length; i++) w.removeEventListener(events[i], run, true);
+    while (queue.length) {
+      try { queue.shift()(); } catch (e) {}
+    }
+  }
+  w.peDeferTag = function (fn) {
+    if (fired) {
+      try { fn(); } catch (e) {}
+    } else {
+      queue.push(fn);
+    }
+  };
+  if (/^\/app(\/|$)/.test(w.location.pathname)) {
+    run();
+    return;
+  }
+  for (var i = 0; i < events.length; i++) {
+    w.addEventListener(events[i], run, { capture: true, passive: true });
+  }
+  function onLoad () {
+    if (fired) return;
+    if (w.requestIdleCallback) w.requestIdleCallback(run, { timeout: 3000 });
+    else setTimeout(run, 3000);
+  }
+  if (d.readyState === 'complete') onLoad();
+  else w.addEventListener('load', onLoad);
+})(window, document);
+</script>

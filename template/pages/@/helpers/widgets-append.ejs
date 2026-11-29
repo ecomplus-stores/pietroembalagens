@@ -1,10 +1,16 @@
 <%
+// Ficha 15, item 5: nesta fase, so GTM muda de horario fora do checkout.
 for (let i = 0; i < _.widgets.length; i++) {
   const { pkg, options } = _.widgets[i]
   const partialSrc = _.widgets[i][field]
   if (partialSrc) {
     try {
+      if (field === 'headAppend' && pkg === '@ecomplus/widget-tag-manager' && options && !options.partytown) {
+      %> <%- await include('@/helpers/deferred-tag-scheduler', { _, opt, options }) %>
+         <%- await include('@/helpers/deferred-tag-gtm', { _, opt, options }) %> <%
+      } else {
       %> <%- await include(`${pkg}/${partialSrc}`, { _, opt, options }) %> <%
+      }
     } catch (err) {
       console.error(err)
     }
