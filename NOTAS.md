@@ -30,12 +30,11 @@ Para restaurar: `git checkout backup-29mar2026` ou `git checkout v-antes-ajustes
 
 ## ✅ Histórico de Alterações
 
-### PREPARADO, NÃO PUBLICAR ANTES DE 26/12/2026 sem ok escrito do Rafael: GTM e Meta Pixel depois do load (ficha 15, item 5)
-- O que muda: `template/pages/@/helpers/widgets-append.ejs` troca o `head` dos widgets `tag-manager` e `fb-pixel` por versões que montam a fila (`dataLayer` + evento `gtm.js`; `fbq` com `init` e `PageView`) na hora, mas só baixam `gtm.js` e `fbevents.js` depois do `load` com o navegador ocioso (até 3 s) ou na 1ª interação (clique, toque, tecla, rolagem). Em `/app` (checkout e confirmação) carrega na hora, como antes. Os widgets continuam ativos (os eventos `eec.*` e do `fbq` seguem), `partytown: true` volta ao comportamento original, e se o agendador faltar as tags carregam na hora.
-- Arquivos: `helpers/widgets-append.ejs`, `helpers/deferred-tag-{scheduler,gtm,fb-pixel}.ejs`, `storefront.webpack.js` (o hash do `sw.js` passa a incluir esses arquivos, senão o `/app/index.html` em cache não troca), `tests/deferred-tags.test.cjs`. Não toca `content/code.json` (o PR #134 mexe nele).
-- Clarity (passo 1) é no GTM, sem código: acionador "All Pages" → "Window Loaded". Fazer antes, sozinho, e medir.
-- Validação em 7 dias e reversão: `site/alteracoes-no-site/15-velocidade-site.md` (item 5) no repositório `ccos-ratos`.
-- Rollback: `git revert -m 1 <merge>` e novo deploy (~3 min); sem chave, sem migração. Em emergência, basta restaurar `widgets-append.ejs` ao original (as 3 `deferred-tag-*` ficam sem uso).
+### PREPARADO, NÃO PUBLICAR ANTES DE VALIDAR CLARITY: GTM isolado (ficha 15, item 5)
+- Fora de `/app`, o GTM carrega na primeira interação ou após `load` em ociosidade (timeout de 3 s), o que acontecer primeiro. A fila `dataLayer` nasce no head. O checkout carrega GTM na hora.
+- Meta Pixel segue com o partial original. Clarity é etapa anterior e isolada no GTM (acionador Window Loaded). O adiamento do Meta é uma etapa posterior e separada.
+- O hash do service worker inclui os templates que afetam o HTML do checkout. O PR preserva `content/code.json`.
+- Validar e medir conforme a ficha 15. Para reverter, desfazer o merge e executar novo deploy de Hosting e SSR. Para Clarity, republicar a versão anterior do contêiner.
 
 ### 20/11/2026 — Pix: QR aparece mesmo se a loja publicar no meio da compra (T115)
 - Problema (19/11): cada deploy apaga os `chunk.*.js` da versão anterior. A tela de confirmação só era baixada depois do `/@checkout.json`; quem abriu o checkout antes de um deploy e finalizou depois ficava parado na etapa 2, sem aviso (ChunkLoadError), com o pedido já criado e sem o QR. Testes do Rafael 10012569/10012570 caíram nisso.

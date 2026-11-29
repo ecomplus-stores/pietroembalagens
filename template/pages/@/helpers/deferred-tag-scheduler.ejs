@@ -1,5 +1,5 @@
 <%#
-  Agenda o carregamento dos scripts de terceiros (GTM e Meta Pixel), ver ficha 15, item 5.
+  Agenda o carregamento do GTM, ver ficha 15, item 5.
   Fora do checkout (/app): so depois do evento load, quando o navegador estiver ocioso (ate 3 s)
   ou na 1a interacao, o que vier antes. No checkout: na hora, como era antes.
   Emitido uma vez por pagina por widgets-append.ejs.
@@ -9,19 +9,14 @@
   if (w.peDeferTag) return;
   var queue = [];
   var fired = false;
-  var loaded = false;
-  var wanted = false;
   var events = ['pointerdown', 'keydown', 'touchstart', 'scroll', 'wheel'];
   function run () {
     if (fired) return;
     fired = true;
-    for (var i = 0; i < events.length; i++) w.removeEventListener(events[i], onInteract, true);
+    for (var i = 0; i < events.length; i++) w.removeEventListener(events[i], run, true);
     while (queue.length) {
       try { queue.shift()(); } catch (e) {}
     }
-  }
-  function onInteract () {
-    if (loaded) run(); else wanted = true;
   }
   w.peDeferTag = function (fn) {
     if (fired) {
@@ -35,12 +30,11 @@
     return;
   }
   for (var i = 0; i < events.length; i++) {
-    w.addEventListener(events[i], onInteract, { capture: true, passive: true });
+    w.addEventListener(events[i], run, { capture: true, passive: true });
   }
   function onLoad () {
-    loaded = true;
-    if (wanted) run();
-    else if (w.requestIdleCallback) w.requestIdleCallback(run, { timeout: 3000 });
+    if (fired) return;
+    if (w.requestIdleCallback) w.requestIdleCallback(run, { timeout: 3000 });
     else setTimeout(run, 3000);
   }
   if (d.readyState === 'complete') onLoad();
