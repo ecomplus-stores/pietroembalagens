@@ -1,10 +1,25 @@
 <%
+// Ficha 15, item 5: GTM e Meta Pixel carregam depois do load fora do checkout.
+// Para voltar ao comportamento original, e so reverter este arquivo.
+const deferredHead = {
+  '@ecomplus/widget-tag-manager': '@/helpers/deferred-tag-gtm',
+  '@ecomplus/widget-fb-pixel': '@/helpers/deferred-tag-fb-pixel'
+}
+let schedulerOut = false
 for (let i = 0; i < _.widgets.length; i++) {
   const { pkg, options } = _.widgets[i]
   const partialSrc = _.widgets[i][field]
   if (partialSrc) {
     try {
+      if (field === 'headAppend' && deferredHead[pkg] && options && !options.partytown) {
+        if (!schedulerOut) {
+          schedulerOut = true
+          %> <%- await include('@/helpers/deferred-tag-scheduler', { _, opt, options }) %> <%
+        }
+        %> <%- await include(deferredHead[pkg], { _, opt, options }) %> <%
+      } else {
       %> <%- await include(`${pkg}/${partialSrc}`, { _, opt, options }) %> <%
+      }
     } catch (err) {
       console.error(err)
     }
