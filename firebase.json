@@ -5,6 +5,11 @@
         "source": "/3-brigadeiros-ou-doces-c700",
         "destination": "/3-brigadeiros-ou-doces",
         "type": 301
+      },
+      {
+        "source": "/caixa-branca-para-10-brigadeiros-18x9x3",
+        "destination": "/caixas-embalagens-para-doces-e-brigadeiro",
+        "type": 301
       }
     ],
     "public": "dist",
