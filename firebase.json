@@ -7,6 +7,21 @@
         "type": 301
       },
       {
+        "source": "/acessorios-utensilios",
+        "destination": "/confeitaria",
+        "type": 301
+      },
+      {
+        "source": "/forminhas-para-doces-tradicional",
+        "destination": "/tradicionais",
+        "type": 301
+      },
+      {
+        "source": "/bico-de-congeitar-folha",
+        "destination": "/bico-de-confeitar-folha",
+        "type": 301
+      },
+      {
         "source": "/caixa-branca-para-10-brigadeiros-18x9x3",
         "destination": "/caixas-embalagens-para-doces-e-brigadeiro",
         "type": 301

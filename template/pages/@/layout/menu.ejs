@@ -12,7 +12,11 @@ const networksWithColors = [
 ]
 
 // start grouping categories by parent slug
-const menuCategories = _.categories.filter(({ slug }) => slug !== '3-brigadeiros-ou-doces-c700')
+const retiredCategorySlugs = ['3-brigadeiros-ou-doces-c700', 'acessorios-utensilios', 'forminhas-para-doces-tradicional']
+const retiredCategoryIds = ['64a3fb045e60690370532e46']
+const menuCategories = _.categories.filter(({ _id, slug }) => {
+  return !retiredCategorySlugs.includes(slug) && !retiredCategoryIds.includes(_id)
+})
 const allCategories = menu.alphabetical_order
   ? _.lodash.sortBy(menuCategories, ['name'])
   : menuCategories

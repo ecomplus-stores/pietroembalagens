@@ -44,6 +44,16 @@ import {
       return null
     }
   }
+  const readFixedCategoryIds = () => {
+    try {
+      const $el = document.getElementById('search-engine')
+      const ids = $el && $el.dataset.categoryIds && JSON.parse($el.dataset.categoryIds)
+      return Array.isArray(ids) && ids.length ? ids : null
+    } catch (err) {
+      console.error(err)
+      return null
+    }
+  }
   const applyGroupSort = self => {
     const groupSort = readGroupSort()
     self.ecomSearch.setSortOrder('sales')
@@ -485,9 +495,16 @@ import {
             }
             ecomSearch.setBrandNames(setOptions)
             break
-          case 'Categories':
+          case 'Categories': {
             ecomSearch.setCategoryNames(setOptions)
-            if (this.isFixedCategories && this.categories) {
+            const fixedCategoryIds = readFixedCategoryIds()
+            if (fixedCategoryIds) {
+              ecomSearch.mergeFilter({
+                terms: {
+                  'categories._id': fixedCategoryIds
+                }
+              })
+            } else if (this.isFixedCategories && this.categories) {
               ecomSearch.mergeFilter({
                 terms: {
                   'categories.name': this.categories
@@ -495,6 +512,7 @@ import {
               })
             }
             break
+          }
           default:
             ecomSearch.setSpec(filter, setOptions)
         }

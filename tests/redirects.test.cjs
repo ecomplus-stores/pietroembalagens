@@ -30,7 +30,7 @@ test('firebase.json declares valid 301 redirects without duplicate sources or lo
   const redirects = hosting.redirects || []
   const sources = redirects.map(entry => entry.source)
   assert.equal(new Set(sources).size, sources.length, 'Redirect sources must be unique')
-  assert.equal(redirects.length, 84)
+  assert.equal(redirects.length, 87)
 
   for (const entry of redirects) {
     assert.equal(entry.type, 301, 'Redirect type must be 301 for ' + entry.source)
@@ -41,6 +41,9 @@ test('firebase.json declares valid 301 redirects without duplicate sources or lo
 
   const expected = [
     ['/3-brigadeiros-ou-doces-c700', '/3-brigadeiros-ou-doces'],
+    ['/acessorios-utensilios', '/confeitaria'],
+    ['/forminhas-para-doces-tradicional', '/tradicionais'],
+    ['/bico-de-congeitar-folha', '/bico-de-confeitar-folha'],
     ['/caixa-branca-para-10-brigadeiros-18x9x3', '/caixas-embalagens-para-doces-e-brigadeiro'],
     ['/embalagem-para-4-doces-natal---modelo-papainoel--pacote-10-und-c755-c565-c857', '/embalagem-para-4-doces-natal-modelo-papai-noel-pacote-10-und'],
     ['/caixa-branca-para-12-doces-15x125x3', '/12-brigadeiros-ou-doces'],
@@ -66,6 +69,9 @@ test('Firebase Superstatic applies 301 redirects with trailing slash and query s
     ['/caixa-branca-para-10-brigadeiros-18x9x3?utm_source=teste', '/caixas-embalagens-para-doces-e-brigadeiro?utm_source=teste'],
     ['/3-brigadeiros-ou-doces-c700', '/3-brigadeiros-ou-doces'],
     ['/3-brigadeiros-ou-doces-c700?utm_source=teste', '/3-brigadeiros-ou-doces?utm_source=teste'],
+    ['/acessorios-utensilios?utm_source=teste', '/confeitaria?utm_source=teste'],
+    ['/forminhas-para-doces-tradicional/', '/tradicionais'],
+    ['/bico-de-congeitar-folha?gclid=123', '/bico-de-confeitar-folha?gclid=123'],
     ['/caixa-branca-para-12-doces-15x125x3', '/12-brigadeiros-ou-doces'],
     ['/caixa-branca-para-12-doces-15x125x3/?utm_source=gsc', '/12-brigadeiros-ou-doces?utm_source=gsc'],
     ['/10---embalagens-plsticas-para-6-doces-com-bero-fixo---pacote-c/10-unidades', '/embalagem-para-6-brigadeiros-doces-docinhos'],

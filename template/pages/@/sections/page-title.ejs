@@ -1,5 +1,10 @@
 <%
-const title = opt.title || _.state.title || _.state.name
+const seoH1Meta = Array.isArray(_.state.metafields)
+  ? _.state.metafields.find(({ namespace, field, value }) => {
+    return namespace === 'seo' && field === 'h1' && value && String(value).trim()
+  })
+  : null
+const title = opt.title || (seoH1Meta && String(seoH1Meta.value).trim()) || _.state.title || _.state.name
 if (title) {
   %>
   <div class="page-title container mt-4 mb-4 mb-lg-5">
