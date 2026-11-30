@@ -23,8 +23,11 @@ let marketingStripeStyle = ''
   }
 })
 
-const retiredCategorySlug = '3-brigadeiros-ou-doces-c700'
-const menuCategories = _.categories.filter(({ slug }) => slug !== retiredCategorySlug)
+const retiredCategorySlugs = ['3-brigadeiros-ou-doces-c700', 'acessorios-utensilios', 'forminhas-para-doces-tradicional']
+const retiredCategoryIds = ['64a3fb045e60690370532e46']
+const menuCategories = _.categories.filter(({ _id, slug }) => {
+  return !retiredCategorySlugs.includes(slug) && !retiredCategoryIds.includes(_id)
+})
 
 // list featured categories
 let categories = []
@@ -35,7 +38,7 @@ if (header.categories_list) {
     categories = header.categories_list.featured.map(pathAndName => {
       const [path, name] = pathAndName.split('?')
       return { slug: path.slice(1), name }
-    }).filter(({ slug }) => slug !== retiredCategorySlug)
+    }).filter(({ slug }) => !retiredCategorySlugs.includes(slug))
   }
   if (header.categories_list.random) {
     // add up to `random` main categories

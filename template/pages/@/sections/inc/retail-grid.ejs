@@ -31,6 +31,9 @@ if (!opt.items) {
       <% if (opt.category_names) { %>
         data-categories="<%= JSON.stringify(opt.category_names) %>"
       <% } %>
+      <% if (opt.category_ids && opt.category_ids.length) { %>
+        data-category-ids="<%= JSON.stringify(opt.category_ids) %>"
+      <% } %>
       <% if (opt.brand_names) { %>
         data-brands="<%= JSON.stringify(opt.brand_names) %>"
       <% } %>

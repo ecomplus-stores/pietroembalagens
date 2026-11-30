@@ -30,7 +30,14 @@ const fetchSearch = async () => {
     await search.fetch()
   }
 }
-search.setCategoryNames([_.state.name])
+const categoryNames = [_.state.name]
+const categoryIds = _.state._id ? [_.state._id] : []
+const useCategoryIds = typeof search.setCategoryIds === 'function' && categoryIds.length > 0
+if (useCategoryIds) {
+  search.setCategoryIds(categoryIds)
+} else {
+  search.setCategoryNames(categoryNames)
+}
 setSort()
 let items
 try {
@@ -43,17 +50,23 @@ try {
     throw err
   }
 }
-const categoryNames = [_.state.name]
 
 if (items && !items.length) {
   const childCategories = _.categories.filter(({ parent }) => {
     return parent && parent._id === _.state._id
   })
   if (childCategories.length) {
-    childCategories.forEach(({ name }) => {
+    childCategories.forEach(({ _id, name }) => {
+      if (_id) {
+        categoryIds.push(_id)
+      }
       categoryNames.push(name)
     })
-    search.setCategoryNames(categoryNames)
+    if (useCategoryIds) {
+      search.setCategoryIds(categoryIds)
+    } else {
+      search.setCategoryNames(categoryNames)
+    }
     setSort()
     await fetchSearch()
     items = await search.getItems()
@@ -67,6 +80,7 @@ if (items && !items.length) {
       items,
       search,
       category_names: categoryNames,
+      category_ids: categoryIds.length ? categoryIds : undefined,
       sort: opt.sort === 'group_subcategory' && !groupEntry ? 'sales' : opt.sort,
       group_sort: groupEntry
     }

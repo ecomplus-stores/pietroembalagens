@@ -8,7 +8,17 @@ function run (command, args, cwd) {
 }
 
 // Páginas técnicas e caminhos redirecionados que o sitemap padrão ainda inclui.
-const SITEMAP_EXCLUDED = ['/404', '/search', '/admin/index', '/app/index', '/maintenance/index', '/3-brigadeiros-ou-doces-c700']
+const SITEMAP_EXCLUDED = [
+  '/404',
+  '/search',
+  '/admin/index',
+  '/app/index',
+  '/maintenance/index',
+  '/3-brigadeiros-ou-doces-c700',
+  '/acessorios-utensilios',
+  '/forminhas-para-doces-tradicional',
+  '/bico-de-congeitar-folha'
+]
 
 function cleanSitemap (cwd) {
   const filename = `${cwd}/dist/sitemap.xml`
