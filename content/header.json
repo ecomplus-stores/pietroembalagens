@@ -47,7 +47,7 @@
       }
     ],
     "offer": {
-      "enabled": true,
+      "enabled": false,
       "label": "BLACK NOVEMBER",
       "blink": true,
       "tag": "",
