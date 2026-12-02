@@ -2,6 +2,11 @@
   "hosting": {
     "redirects": [
       {
+        "source": "/caixas-para-presente",
+        "destination": "/caixas-para-presente-cosmeticos",
+        "type": 301
+      },
+      {
         "source": "/3-brigadeiros-ou-doces-c700",
         "destination": "/3-brigadeiros-ou-doces",
         "type": 301
