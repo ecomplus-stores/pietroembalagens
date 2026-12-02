@@ -30,7 +30,7 @@ test('firebase.json declares valid 301 redirects without duplicate sources or lo
   const redirects = hosting.redirects || []
   const sources = redirects.map(entry => entry.source)
   assert.equal(new Set(sources).size, sources.length, 'Redirect sources must be unique')
-  assert.equal(redirects.length, 87)
+  assert.equal(redirects.length, 88)
 
   for (const entry of redirects) {
     assert.equal(entry.type, 301, 'Redirect type must be 301 for ' + entry.source)
@@ -41,6 +41,7 @@ test('firebase.json declares valid 301 redirects without duplicate sources or lo
 
   const expected = [
     ['/3-brigadeiros-ou-doces-c700', '/3-brigadeiros-ou-doces'],
+    ['/caixas-para-presente', '/caixas-para-presente-cosmeticos'],
     ['/acessorios-utensilios', '/confeitaria'],
     ['/forminhas-para-doces-tradicional', '/tradicionais'],
     ['/bico-de-congeitar-folha', '/bico-de-confeitar-folha'],
@@ -69,6 +70,8 @@ test('Firebase Superstatic applies 301 redirects with trailing slash and query s
     ['/caixa-branca-para-10-brigadeiros-18x9x3?utm_source=teste', '/caixas-embalagens-para-doces-e-brigadeiro?utm_source=teste'],
     ['/3-brigadeiros-ou-doces-c700', '/3-brigadeiros-ou-doces'],
     ['/3-brigadeiros-ou-doces-c700?utm_source=teste', '/3-brigadeiros-ou-doces?utm_source=teste'],
+    ['/caixas-para-presente', '/caixas-para-presente-cosmeticos'],
+    ['/caixas-para-presente/?utm_source=gsc', '/caixas-para-presente-cosmeticos?utm_source=gsc'],
     ['/acessorios-utensilios?utm_source=teste', '/confeitaria?utm_source=teste'],
     ['/forminhas-para-doces-tradicional/', '/tradicionais'],
     ['/bico-de-congeitar-folha?gclid=123', '/bico-de-confeitar-folha?gclid=123'],
