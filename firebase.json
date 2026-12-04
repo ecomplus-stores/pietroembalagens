@@ -440,6 +440,596 @@
         "source": "/caixa-para-4-mini-panetone-24x24x12-branca-05-unidades",
         "destination": "/caixas-para-mini-panetone",
         "type": 301
+      },
+      {
+        "source": "/cod-9911-bwb---forma-acetato-com-silicone---tablete-triangulo",
+        "destination": "/formas-para-chocolate",
+        "type": 301
+      },
+      {
+        "source": "/10-caixas-kraft-para-1-cupcake-8-5x8-5x8-pct-c-10-unid",
+        "destination": "/cupcake-mini-bolo",
+        "type": 301
+      },
+      {
+        "source": "/caixa-alta-com-berco-para-16-brigadeiros-kraft-e-tampa-de-acetato-",
+        "destination": "/16-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/fita-cetim-progresso-n-01-7mm-x-10-metros-preto-cor-219",
+        "destination": "/n-01-7mm-x-10-metros",
+        "type": 301
+      },
+      {
+        "source": "/corante-soft-gel-concentrado-azul-mago-15g-1-unidade",
+        "destination": "/corante-soft-gel",
+        "type": 301
+      },
+      {
+        "source": "/forminhas-branca-para-doces-4-ptalas-1000-unidades--c927",
+        "destination": "/forminha-petala",
+        "type": 301
+      },
+      {
+        "source": "/corante-soft-gel-concentrado-azul-jeans-mago-15g-1-unid",
+        "destination": "/corante-soft-gel",
+        "type": 301
+      },
+      {
+        "source": "/tags-branca-bolinha-de-natal-tamanho-10x4-5-c858-c634",
+        "destination": "/tags",
+        "type": 301
+      },
+      {
+        "source": "/po-para-decorac-o-furtacor-c-reflexo-vermelho-mago-1-unidade",
+        "destination": "/po-decorativos",
+        "type": 301
+      },
+      {
+        "source": "/cod-9935-bwb-forma-acetato-com-silicone-urso-pequeno",
+        "destination": "/formas-para-chocolate",
+        "type": 301
+      },
+      {
+        "source": "/forminhas-p-doces-impermevel-marrom-n4-100-unid",
+        "destination": "/forminhas-impermeaveis",
+        "type": 301
+      },
+      {
+        "source": "/caixa-de-acetato-transparente-6x6x3-5",
+        "destination": "/caixa-de-acetato",
+        "type": 301
+      },
+      {
+        "source": "/10-embalagens-visor-trio-de-coracoes-kraft-para-12-doces-16x12x4",
+        "destination": "/12-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-kraft-para-6-doces---arabesco-12x8x4---pacote-10-und",
+        "destination": "/embalagem-para-6-brigadeiros-doces-docinhos",
+        "type": 301
+      },
+      {
+        "source": "/forminhas-kraft-para-doces-4-ptalas-1000-unidades-",
+        "destination": "/forminha-petala",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-para-mini-bolo-e-16-brigadeiros-24x24x12-kraft-pacote-05-unid-c985",
+        "destination": "/cupcake-mini-bolo",
+        "type": 301
+      },
+      {
+        "source": "/10-embalagens-visor-trio-de-coracoes-roxo-para-12-doces-16x12x4",
+        "destination": "/12-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/p-para-decorao-ouro-rose---mago---1-unidade",
+        "destination": "/po-decorativos",
+        "type": 301
+      },
+      {
+        "source": "/forminhas-para-doces-4-petalas",
+        "destination": "/forminha-petala",
+        "type": 301
+      },
+      {
+        "source": "/cod-9907-bwb---forma-simples-barrinha-golden-bar",
+        "destination": "/formas-para-chocolate",
+        "type": 301
+      },
+      {
+        "source": "/tags-kraft-bolinha-de-natal-tamanho-10x4-5-c858-c634-c600",
+        "destination": "/tags",
+        "type": 301
+      },
+      {
+        "source": "/corante-em-po-para-chocolate-lipossoluvel-vermelho-5g",
+        "destination": "/corantes",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-para-12-doces-pinheiro-vermelha-natalino-16x12x4---pacote-10-unid",
+        "destination": "/caixa-para-doces-natal",
+        "type": 301
+      },
+      {
+        "source": "/20-tags-vermelha-corac-o-tamanho-7-x6-5",
+        "destination": "/tags",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-vermelha-para-6-doces---arabesco-12x8x4---pacote-10-und",
+        "destination": "/embalagem-para-6-brigadeiros-doces-docinhos",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-para-06-doces-pinheiro-natalino-12x8x4---pacote-10-unid",
+        "destination": "/caixa-para-doces-natal",
+        "type": 301
+      },
+      {
+        "source": "/colher-plastico-pequena-de-sobremesa-gold-premium-dourada-c-8-un",
+        "destination": "/confeitaria",
+        "type": 301
+      },
+      {
+        "source": "/colher-plastico-pequena-de-sobremesa-prata-c-10-un",
+        "destination": "/confeitaria",
+        "type": 301
+      },
+      {
+        "source": "/forminhas-p/brigadeiros-impermevel-branca-n5-reiki--100-unid",
+        "destination": "/forminhas-impermeaveis",
+        "type": 301
+      },
+      {
+        "source": "/caixa-para-10-macarons-kraft-com-berco-tampa-transparente-pacote-10-und",
+        "destination": "/embalagens-para-macarons",
+        "type": 301
+      },
+      {
+        "source": "/20-tags-kraft-corac-o-tamanho-7-x6-5-20-unid",
+        "destination": "/tags",
+        "type": 301
+      },
+      {
+        "source": "/caixa-becro-para-12-brigadeiros-marrom-e-tampa-de-acetato",
+        "destination": "/12-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/fita-cetim-tamanho-10mm-x-50-metros-prata",
+        "destination": "/rolo-10-mm-x-50-metros",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-branca-para-presente-com-alca-05-und",
+        "destination": "/caixas-para-presente-cosmeticos",
+        "type": 301
+      },
+      {
+        "source": "/tags-coelho-tamanho-6-x4-5-20-unidades-kraft",
+        "destination": "/pascoa",
+        "type": 301
+      },
+      {
+        "source": "/10-caixas-rosa-p12-doces-16x12x4-pct-c10-unid",
+        "destination": "/12-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/corante-soft-gel-violeta-mago-15g-1-unidade",
+        "destination": "/corante-soft-gel",
+        "type": 301
+      },
+      {
+        "source": "/10-caixas-para-2-doces-com-tampa-transparente---85cm-x-45cm-x-35cm---kraft",
+        "destination": "/2-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/10-embalagens-visor-coracao-g-kraft-para-12-doces-16x12x4",
+        "destination": "/12-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/caixas-de-acetato-p-2-doces-9x4-5x3-5",
+        "destination": "/caixa-de-acetato",
+        "type": 301
+      },
+      {
+        "source": "/50-sacolas-kraft-delivery---m-285x24x12---cromus",
+        "destination": "/sacola-kraft-branca",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-para-2-brownies-15x8x4-tampa-visor-coracao-kraft",
+        "destination": "/embalagem-para-brownies",
+        "type": 301
+      },
+      {
+        "source": "/caixa-alta-com-becro-para-16-brigadeiros-branca-e-tampa-de-papel-c175-c841",
+        "destination": "/16-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/10-caixas-vermelha-p-12-doces-16x12x4-pct-c-10-unid",
+        "destination": "/12-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/tags-kraft-tema-natal-tamanho-10x4-5",
+        "destination": "/tags",
+        "type": 301
+      },
+      {
+        "source": "/forminhas-para-brigadeiros-kraft---n5-reiki--100-unidades",
+        "destination": "/forminhas-impermeaveis",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-para-natal-papai-noel-p-6-doces",
+        "destination": "/caixa-para-doces-natal",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-branca-para-presente-lata-3-doces-petiscos-10-und",
+        "destination": "/caixas-para-presente-cosmeticos",
+        "type": 301
+      },
+      {
+        "source": "/sacolas-branca-delivery-m-26x23x17-pietro-embalagens-c744",
+        "destination": "/sacolas-branca-delivery-m-26x23x17-pietro-embalagens",
+        "type": 301
+      },
+      {
+        "source": "/forminhas-p-doces-impermeavel-marrom-n-5-reiki-100-unid",
+        "destination": "/forminhas-impermeaveis",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-branca-para-presente-ou-cesta-05-24-24x-12-und",
+        "destination": "/caixas-para-presente-cosmeticos",
+        "type": 301
+      },
+      {
+        "source": "/cod-9836-bwb-forma-acetato-com-silicone-coracao-lapidado",
+        "destination": "/formas-para-chocolate",
+        "type": 301
+      },
+      {
+        "source": "/caixa-becro-para-06-brigadeiros-kraft-e-tampa-de-acetato",
+        "destination": "/embalagem-para-6-brigadeiros-doces-docinhos",
+        "type": 301
+      },
+      {
+        "source": "/05-caixas-p-2-mini-panetones-100g-branca-com-alca",
+        "destination": "/caixas-para-mini-panetone",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-branca-para-presente-cestas-10cm-05-unid",
+        "destination": "/caixas-para-presente-cosmeticos",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-branca-para-3-ovos-50g-ou-12-doces-16x12x4-c948-c612",
+        "destination": "/pascoa",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-para-02-mini-0vos-50g-kraft-ovo-de-pascoa-12x8x4-pacote-10-unid",
+        "destination": "/pascoa",
+        "type": 301
+      },
+      {
+        "source": "/corante-soft-gel-concentrado-rosa-pink-mago-15g-1-unid",
+        "destination": "/corante-soft-gel",
+        "type": 301
+      },
+      {
+        "source": "/caixa-branca-p-transporte-50-doces-c-berco",
+        "destination": "/50-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/caixa-alta-c-berco-p-6-brigadeiros-branca-e-tampa-de-visor",
+        "destination": "/embalagem-para-6-brigadeiros-doces-docinhos",
+        "type": 301
+      },
+      {
+        "source": "/tags-coelho-tamanho-6-x4-5-20-unidades-branca",
+        "destination": "/pascoa",
+        "type": 301
+      },
+      {
+        "source": "/cod-9743-bwb---forma-simples-tradicional---mini-alfabeto",
+        "destination": "/formas-para-chocolate",
+        "type": 301
+      },
+      {
+        "source": "/sacolas-kraft-g-de-papel-pacote-com-10-unidades-de-32x26-5x13cm-da-cromus",
+        "destination": "/sacola-kraft-branca",
+        "type": 301
+      },
+      {
+        "source": "/caixas-branca-dia-dos-professores-6-doces-pct-10-unid",
+        "destination": "/caixas-tematicas",
+        "type": 301
+      },
+      {
+        "source": "/caixa-branca-para-12-doces-23-5x8-5x4-5",
+        "destination": "/12-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/caixa-kraft-para-10-doces-18x9x3.html",
+        "destination": "/10-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/cod-9838-bwb-forma-acetato-c-silicone-corac-o-lapidado-500g",
+        "destination": "/formas-para-chocolate",
+        "type": 301
+      },
+      {
+        "source": "/corante-soft-gel-verde-mago-15g-1-unidade",
+        "destination": "/corante-soft-gel",
+        "type": 301
+      },
+      {
+        "source": "/po-para-decoracao-cobre-mago-1-unidade",
+        "destination": "/po-decorativos",
+        "type": 301
+      },
+      {
+        "source": "/05-caixas-para-panetone-de-400g-vermelha-natalina-16x16x20-tampa-papel",
+        "destination": "/caixas-para-mini-panetone",
+        "type": 301
+      },
+      {
+        "source": "/caixa-para-4-mini-panetone-24x24x12-kraft-05-unidades-c943-c208-c683-c805",
+        "destination": "/caixas-para-mini-panetone",
+        "type": 301
+      },
+      {
+        "source": "/10-sacolas-kraft-delivery---m-285x24x12---cromus",
+        "destination": "/sacola-kraft-branca",
+        "type": 301
+      },
+      {
+        "source": "/caixa-alta-com-becro-para-16-brigadeiros-branca-e-tampa-de-acetato-",
+        "destination": "/16-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/05-caixas-para-panetone-de-400g-500g-natalino-tampa-papel-16x16x20",
+        "destination": "/caixas-para-mini-panetone",
+        "type": 301
+      },
+      {
+        "source": "/05-caixas-para-panetone-de-500g-branca-17-5x17-5x20",
+        "destination": "/caixas-para-mini-panetone",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-para-biscoito-10x15x2-tampa-visor-branca",
+        "destination": "/embalagem-para-biscoitos",
+        "type": 301
+      },
+      {
+        "source": "/caixa-de-acetato-transparente-11-8x11-8x3-3",
+        "destination": "/caixa-de-acetato",
+        "type": 301
+      },
+      {
+        "source": "/caixa-alta-com-berco-para-12-brigadeiros-branca-e-tampa-de-visor",
+        "destination": "/12-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-para-biscoito-15x11x2-tampa-visor-flor-coloridas",
+        "destination": "/embalagem-para-biscoitos",
+        "type": 301
+      },
+      {
+        "source": "/embalagem-para-biscoito-15x11x2-tampa-acetato-branca",
+        "destination": "/embalagem-para-biscoitos",
+        "type": 301
+      },
+      {
+        "source": "/05-caixas-para-panetone-de-500g-verde-17-5x17-5x20-c424",
+        "destination": "/caixas-para-mini-panetone",
+        "type": 301
+      },
+      {
+        "source": "/caixa-para-2-mini-panetone-e-12-brigadeiros-24x24x12-kraft-05-unidades-c943",
+        "destination": "/caixas-para-mini-panetone",
+        "type": 301
+      },
+      {
+        "source": "/caixa-de-acetato-transparente-6x3-5x3",
+        "destination": "/caixa-de-acetato",
+        "type": 301
+      },
+      {
+        "source": "/05-caixas-para-panetone-de-400g-500g-kraft-16x16x20-tampa-papel",
+        "destination": "/caixas-para-mini-panetone",
+        "type": 301
+      },
+      {
+        "source": "/05-caixas-para-panetone-com-berco-de-500g-branca-17-5x17-5x20",
+        "destination": "/caixas-para-mini-panetone",
+        "type": 301
+      },
+      {
+        "source": "/saco-transparente-adesivado-para-biscoitos-10x103-aba-pt-c/100-un",
+        "destination": "/saquinho-transparente-pietro-embalagens",
+        "type": 301
+      },
+      {
+        "source": "/caixa-para-1-mini-panetone-e-6-brigadeiros-23x12x12-kraft-05-unidades",
+        "destination": "/caixas-para-mini-panetone",
+        "type": 301
+      },
+      {
+        "source": "/05-caixas-para-panetone-de-500g-branca-17-5x17-5x20.html",
+        "destination": "/caixas-para-mini-panetone",
+        "type": 301
+      },
+      {
+        "source": "/05-caixas-para-panetone-de-400-500g-branco-16x16x20",
+        "destination": "/caixas-para-mini-panetone",
+        "type": 301
+      },
+      {
+        "source": "/05-caixas-para-panetone-de-400g-500g-branco-16x16x20",
+        "destination": "/caixas-para-mini-panetone",
+        "type": 301
+      },
+      {
+        "source": "/forminhas-para-brigadeiros-verde-limo-n4-reiki-100-unid.",
+        "destination": "/forminhas-para-brigadeiros-verde-limo-n4-reiki-100-unid",
+        "type": 301
+      },
+      {
+        "source": "/forminhas-para-brigadeiros-tiffany-n4-reiki-100-unid.",
+        "destination": "/forminhas-para-brigadeiros-tiffany-n4-reiki-100-unid",
+        "type": 301
+      },
+      {
+        "source": "/caixas-embalagens-para-doces-e-brigadeiro/3-brigadeiros-ou-doces.html",
+        "destination": "/3-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/caixas-embalagens-para-doces-e-brigadeiro/12-brigadeiros-ou-doces.html",
+        "destination": "/12-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/forminhas/tradicionais.html",
+        "destination": "/tradicionais",
+        "type": 301
+      },
+      {
+        "source": "/caixas-tematicas/pascoa/fitas-de-pascoa.html",
+        "destination": "/fitas-de-cetim-tema-pascoa",
+        "type": 301
+      },
+      {
+        "source": "/fitas/decoradas-tematicas.html",
+        "destination": "/decoradas-tematicas",
+        "type": 301
+      },
+      {
+        "source": "/caixas-embalagens-para-doces-e-brigadeiro/30-brigadeiros-ou-doces.html",
+        "destination": "/30-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/fitas/rolo-10-mm-x-50-metros.html",
+        "destination": "/rolo-10-mm-x-50-metros",
+        "type": 301
+      },
+      {
+        "source": "/caixas-embalagens-para-doces-e-brigadeiro/01-brigadeiro-ou-doce.html",
+        "destination": "/um-brigadeiro-ou-doce",
+        "type": 301
+      },
+      {
+        "source": "/confeitaria/corantes/corante-em-po-para-chocolate-lipossoluvel.html",
+        "destination": "/corantes",
+        "type": 301
+      },
+      {
+        "source": "/caixas-tematicas/pascoa.html",
+        "destination": "/pascoa",
+        "type": 301
+      },
+      {
+        "source": "/fitas/fita-de-cetim-numero-05-22-mm-x-10-metros.html",
+        "destination": "/fita-de-cetim-numero-05-22-mm-x-10-metros",
+        "type": 301
+      },
+      {
+        "source": "/forminhas/bercos-de-acetato.html",
+        "destination": "/bercos-de-acetato",
+        "type": 301
+      },
+      {
+        "source": "/caixas-tematicas/tematicas-natal/caixa-para-doces-natal.html",
+        "destination": "/caixa-para-doces-natal",
+        "type": 301
+      },
+      {
+        "source": "/caixas-embalagens-para-doces-e-brigadeiro/50-brigadeiros-ou-doces.html",
+        "destination": "/50-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/caixas-embalagens-para-doces-e-brigadeiro/25-brigadeiros-ou-doces.html",
+        "destination": "/25-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/forminhas/forminha-para-brownie-e-palha-italiana-pietro-embalagens.html",
+        "destination": "/brownie-e-palha-italiana",
+        "type": 301
+      },
+      {
+        "source": "/doces-e-rosa.html",
+        "destination": "/caixas-embalagens-para-doces-e-brigadeiro",
+        "type": 301
+      },
+      {
+        "source": "/caixas-tematicas/embalagens-dia-dos-namorados.html",
+        "destination": "/embalagens-dia-das-maes-dia-dos-namorados",
+        "type": 301
+      },
+      {
+        "source": "/forminhas/petalas.html",
+        "destination": "/forminha-petala",
+        "type": 301
+      },
+      {
+        "source": "/caixas-tematicas/halloween.html",
+        "destination": "/caixas-para-halloween",
+        "type": 301
+      },
+      {
+        "source": "/forminhas/tradicionais/forminha-numero-05.html",
+        "destination": "/tradicionais",
+        "type": 301
+      },
+      {
+        "source": "/caixas-kraft.html",
+        "destination": "/caixas-embalagens-para-doces-e-brigadeiro",
+        "type": 301
+      },
+      {
+        "source": "/forminhas-p/doces-4-ptalas-marrom-com-bolinhas-branca-50-unid.",
+        "destination": "/forminhas-p/doces-4-ptalas-marrom-com-bolinhas-branca-50-unid",
+        "type": 301
+      },
+      {
+        "source": "/caixa-com-visor-para-doces-brigadeiros/caixa-kraft-com-visor-p-10-doces-brigadeiros-19x8x4.html",
+        "destination": "/10-brigadeiros-ou-doces",
+        "type": 301
+      },
+      {
+        "source": "/caixa-com-visor-para-doces-brigadeiros/caixa-branca-com-visor-para-20-brigadeiros-19x16x4.html",
+        "destination": "/caixa-branca-com-visor-para-20-brigadeiros-19x16x4",
+        "type": 301
+      },
+      {
+        "source": "/caixa-com-visor-para-doces-brigadeiros/caixa-branca-com-visor-para-16-doces-15x15x4.html",
+        "destination": "/16-brigadeiros-ou-doces",
+        "type": 301
       }
     ],
     "public": "dist",

@@ -30,7 +30,7 @@ test('firebase.json declares valid 301 redirects without duplicate sources or lo
   const redirects = hosting.redirects || []
   const sources = redirects.map(entry => entry.source)
   assert.equal(new Set(sources).size, sources.length, 'Redirect sources must be unique')
-  assert.equal(redirects.length, 88)
+  assert.equal(redirects.length, 206)
 
   for (const entry of redirects) {
     assert.equal(entry.type, 301, 'Redirect type must be 301 for ' + entry.source)
@@ -94,7 +94,18 @@ test('Firebase Superstatic applies 301 redirects with trailing slash and query s
     ['/caixa-kraft-para-15-doces-17x12-5x3-promocoes-de-caixas', '/15-brigadeiros-ou-doces'],
     ['/embalagem-para-mini-bolo-24x24x12-kraft-pacote-05-unid', '/embalagem-para-mini-bolo-24x24x12-branco-pacote-05-unid'],
     ['/kit-mais-vendidos-linha-padrao-pietro-embalagens', '/super-kits-caixas-para-doces'],
-    ['/Embalagens-para-brigadeiro-doces-docinhos-trufas-bombom?gclid=abc', '/caixas-embalagens-para-doces-e-brigadeiro?gclid=abc']
+    ['/Embalagens-para-brigadeiro-doces-docinhos-trufas-bombom?gclid=abc', '/caixas-embalagens-para-doces-e-brigadeiro?gclid=abc'],
+    // 404 do Search Console (exportação de 03/12): produtos excluídos e categorias do site antigo
+    ['/cod-9911-bwb---forma-acetato-com-silicone---tablete-triangulo', '/formas-para-chocolate'],
+    ['/corante-soft-gel-concentrado-azul-mago-15g-1-unidade?utm_source=gsc', '/corante-soft-gel?utm_source=gsc'],
+    ['/forminhas-p/brigadeiros-impermevel-branca-n5-reiki--100-unid', '/forminhas-impermeaveis'],
+    ['/caixa-alta-com-berco-para-16-brigadeiros-kraft-e-tampa-de-acetato-', '/16-brigadeiros-ou-doces'],
+    ['/sacolas-branca-delivery-m-26x23x17-pietro-embalagens-c744', '/sacolas-branca-delivery-m-26x23x17-pietro-embalagens'],
+    ['/05-caixas-para-panetone-de-500g-branca-17-5x17-5x20.html', '/caixas-para-mini-panetone'],
+    ['/forminhas-para-brigadeiros-tiffany-n4-reiki-100-unid.', '/forminhas-para-brigadeiros-tiffany-n4-reiki-100-unid'],
+    ['/forminhas/tradicionais.html', '/tradicionais'],
+    ['/caixas-embalagens-para-doces-e-brigadeiro/01-brigadeiro-ou-doce.html', '/um-brigadeiro-ou-doce'],
+    ['/caixas-tematicas/halloween.html', '/caixas-para-halloween']
   ]
 
   for (const [requestPath, expectedLocation] of cases) {

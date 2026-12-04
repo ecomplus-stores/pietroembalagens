@@ -30,6 +30,13 @@ Para restaurar: `git checkout backup-29mar2026` ou `git checkout v-antes-ajustes
 
 ## ✅ Histórico de Alterações
 
+### 04/12/2026 — 118 redirects 301 para os 404 do Search Console (aprovado por Rafael: "Agora")
+- Origem: exportação "Não encontrado (404)" do Search Console de 03/12 (276 linhas, 194 caminhos únicos). 62 já tinham redirect (T128/T129). Entraram 118 novos em `firebase.json` (88 → 206): produtos excluídos para a categoria mais próxima ou para o mesmo produto recadastrado, URLs `.html` do Magento para a categoria atual, 3 links de feed com ponto no fim para o produto que existe.
+- Ficaram fora: 10 caminhos de sistema/Magento/subdomínio (`/orders/`, `/@checkout`, `/_roo`, `/customer/account/login/` etc.) e 4 de destino incerto (`/tortas`, `/acompanhar-pedidos/`, `/politica-de-privacidade`, `/compre-no-atacado`).
+- Validação: os 206 redirects respondem 301 com o Location certo no superstatic 9.1.0; sem fonte duplicada, sem cadeia, nenhuma fonte é produto, categoria ou marca ativa (conferido na API). Advisor independente: OK para publicar, sem impeditivos; sugestões de destino mais específico aplicadas (5).
+- Troca de versão do storefront em 8/12: estes redirects podem não ir junto. Lista completa para reaplicar: `seo/redirects-301-para-reaplicar-apos-8-12.csv` na pasta do projeto do Claude.
+- Desfazer: `git revert` deste commit e push no `master` (novo build/deploy Hosting + SSR, ~5 min), seguindo `docs/ROLLBACK-PRODUCAO.md`. Risco baixo: todas as fontes davam 404 antes; navegadores e Google podem manter 301 em cache.
+
 ### 22/11/2026 — Pixel PIMI: compra e "ver carrinho" repetidos ~80 vezes (conserto do T84)
 - Problema (desde o deploy do PR #133, 20/11 ~15:40 UTC): na confirmação com URL curta o `purchase` entrava ~80 vezes por pedido em ~4 s (10012581 a 10012585) e o `view_cart` foi de ~60/dia para 2.635 em 21/11. Meta, GA4 e os pedidos não foram afetados (só o pixel próprio).
 - Causa: a ponte (`content/code.json`) chamava `router.beforeEach`/`router.onError`, mas `window.storefrontApp.router` só tem `afterEach` e `currentRoute`. O erro caía no `catch` do `waitFor`, que tentava de novo a cada 100 ms por 8 s, e cada volta reagendava a compra e registrava mais um `afterEach`. Sem o pedido na URL, cada volta buscava o pedido na API e todas registravam.
