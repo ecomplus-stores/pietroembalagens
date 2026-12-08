@@ -26,6 +26,7 @@ import {
   import { i18n } from '@ecomplus/utils'
   import lozad from 'lozad'
   import EcomSearch from '@ecomplus/search-engine'
+  import { setPrefixSearchTerm } from './search-prefix'
   import { Portal } from '@linusborg/vue-simple-portal'
   import ABackdrop from '@ecomplus/storefront-components/src/ABackdrop.vue'
   import ProductCard from '@ecomplus/storefront-components/src/ProductCard.vue'
@@ -75,7 +76,7 @@ import {
       ecomSearch.setSortOrder(defaultSort)
     }
     if (term) {
-      ecomSearch.setSearchTerm(term)
+      setPrefixSearchTerm(ecomSearch, term)
     }
     if (page) {
       ecomSearch.setPageNumber(page)
