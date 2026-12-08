@@ -1,6 +1,6 @@
 // Busca por começo de palavra (T196, 08/12/2026). A busca da E-Com Plus só casa palavra inteira: "10x10" não achava "10x10x4",
 // "brigadeiro" perdia "brigadeiros". Aqui a consulta de hoje (multi_match em name e keywords) continua valendo e ganha uma
-// alternativa de peso maior: cada palavra digitada vale como começo de palavra (todas precisam aparecer), em nome, palavras-chave e SKU.
+// alternativa de peso maior: cada palavra digitada vale como começo de palavra (todas precisam aparecer), em nome e palavras-chave.
 // A biblioteca monta o multi_match em src/methods/set-search-term.js (@ecomplus/search-engine); se o formato mudar, nada é alterado.
 
 const MIN_PREFIX = 3
@@ -14,6 +14,7 @@ export const prefixQuery = term => String(term || '')
   .map(word => `${word.replace(LUCENE_SPECIAL, '\\$1')}${word.length >= MIN_PREFIX ? '*' : ''}`)
   .join(' AND ')
 
+// Chamar depois de ecomSearch.reset() (como resetEcomSearch faz): sem reset, o termo antigo ficaria no bool junto com o novo.
 export const setPrefixSearchTerm = (ecomSearch, term) => {
   ecomSearch.setSearchTerm(term)
   const query = prefixQuery(term)
@@ -30,7 +31,7 @@ export const setPrefixSearchTerm = (ecomSearch, term) => {
           {
             query_string: {
               query,
-              fields: ['name', 'keywords', 'sku'],
+              fields: ['name', 'keywords'],
               default_operator: 'AND',
               analyze_wildcard: true,
               boost: 6

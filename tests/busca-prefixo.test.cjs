@@ -66,7 +66,7 @@ test('setPrefixSearchTerm: mantém a regra de hoje, soma o prefixo com peso maio
   assert.equal(min, 1)
   assert.deepEqual(should[0].multi_match, { query: 'caixa 10x10', fields: ['name^3', 'keywords^3'] })
   assert.equal(should[1].query_string.query, 'caixa* AND 10x10*')
-  assert.deepEqual(should[1].query_string.fields, ['name', 'keywords', 'sku'])
+  assert.deepEqual(should[1].query_string.fields, ['name', 'keywords'])
   assert.equal(should[1].query_string.default_operator, 'AND')
   assert.equal(should[1].query_string.analyze_wildcard, true)
   assert.ok(should[1].query_string.boost > 1)
@@ -80,4 +80,19 @@ test('se a biblioteca mudar o formato (multi_match não encontrado), não altera
   search.setSearchTerm = function () { this.dsl.query.bool.must.push({ outra_coisa: true }); return this }
   setPrefixSearchTerm(search, 'caixa')
   assert.deepEqual(JSON.parse(JSON.stringify(search.dsl.query.bool.must)), [{ outra_coisa: true }])
+})
+
+test('com a biblioteca real (@ecomplus/search-engine): o multi_match de hoje existe e é trocado pelo bool, mantendo filtro e sugestão', () => {
+  const { setPrefixSearchTerm } = load()
+  const EcomSearch = require('@ecomplus/search-engine')
+  const real = new EcomSearch(51395)
+  real.setSearchTerm('10x10')
+  assert.ok(real.dsl.query.bool.must.some(rule => rule.multi_match && rule.multi_match.query === '10x10'), 'formato da biblioteca mudou: revisar search-prefix.js')
+  const search = new EcomSearch(51395)
+  setPrefixSearchTerm(search, '10x10')
+  const dsl = JSON.parse(JSON.stringify(search.dsl))
+  assert.equal(dsl.query.bool.must.length, 1)
+  assert.equal(dsl.query.bool.must[0].bool.should[1].query_string.query, '10x10*')
+  assert.deepEqual(dsl.query.bool.filter, [{ term: { visible: true } }])
+  assert.equal(dsl.suggest.text, '10x10')
 })
