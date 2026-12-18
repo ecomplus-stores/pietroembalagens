@@ -9,6 +9,14 @@
       "slides": [
         {
           "start": "",
+          "end": "2027-01-05T02:59:59.000Z",
+          "img": "/img/uploads/banner-recesso-fim-de-ano-2026-desktop_1920x400.webp",
+          "link": "/",
+          "alt": "Recesso de fim de ano: boas festas! Obrigado pela confiança em 2026. Voltamos dia 04/01 e os pedidos serão postados após essa data.",
+          "mobile_img": "/img/uploads/banner-recesso-fim-de-ano-2026-mobile_1000x375.webp"
+        },
+        {
+          "start": "",
           "end": "2026-12-01T02:59:59.000Z",
           "img": "/img/uploads/banner-black-november-desktop_1920x400.webp",
           "link": "/caixas-em-promocao",
